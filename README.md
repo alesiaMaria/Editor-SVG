@@ -1,7 +1,7 @@
 # Editor SVG
 
 Editor de grafică vectorială care rulează în browser, construit cu elementul **SVG**, în stilul Google Drawings.
-Proiect realizat la disciplina **Multimedia** (ASE București), tema 6.
+
 
 ![Captură de ecran a editorului](media/captura.png)
 
@@ -20,9 +20,6 @@ Proiect realizat la disciplina **Multimedia** (ASE București), tema 6.
 
 HTML, CSS și JavaScript simplu, fără biblioteci externe.
 
-## Cum se rulează
-
-Descarcă proiectul și deschide fișierul `6_1078_Dorcea_Alesia_Maria.html` în browser.
 
 ## Utilizare
 
@@ -35,6 +32,4 @@ Descarcă proiectul și deschide fișierul `6_1078_Dorcea_Alesia_Maria.html` în
 | Ștergere | Delete sau butonul Șterge |
 | Anulare | Ctrl+Z sau butonul Anulează |
 
-## Autor
 
-Dorcea Alesia Maria
