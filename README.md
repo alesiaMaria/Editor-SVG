@@ -3,7 +3,7 @@
 Editor de grafică vectorială care rulează în browser, construit cu elementul **SVG**, în stilul Google Drawings.
 
 
-![Captură de ecran a editorului](media/captura.png)
+![Captură de ecran a editorului](captura.png)
 
 ## Funcționalități
 
