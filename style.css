@@ -1,0 +1,389 @@
+/*Partea de body face referire la stilul general al paginii : font-ul, eliminarea marginii automate si fundalul in gradient*/
+/*Fundalul are doua pete de lumina albastra (radial-gradient) peste un gradient diagonal (linear-gradient)*/
+body {
+    margin: 0;
+    min-height: 100vh; /*fundalul acopera toata inaltimea ferestrei*/
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #1f2a44;
+    background:
+        radial-gradient(circle at 100% 100%, rgba(59, 130, 246, 0.35), transparent 40%),
+        radial-gradient(circle at 75% 110%, rgba(147, 197, 253, 0.45), transparent 35%),
+        linear-gradient(135deg, #f4f8ff 0%, #e3edff 55%, #cfe0ff 100%);
+    background-attachment: fixed; /*fundalul ramane pe loc la derulare*/
+}
+
+/*Clasa folosita din JavaScript pentru a ascunde un element*/
+.ascuns {
+    display: none;
+}
+
+
+
+/*BARA DE SUS*/
+
+/*Bara de sus: albastru, cu titlul si grupurile de butoane asezate pe orizontala si o umbra usoara dedesubt*/
+.bara-sus {
+    display: flex;
+    flex-wrap: wrap; /*daca nu incap pe un rand, elementele trec pe randul urmator*/
+    align-items: center;
+    gap: 12px 20px;
+    padding: 12px 24px;
+    background: linear-gradient(90deg, #1546c0 0%, #1a56db 45%, #3b82f6 100%); /*gradient de la albastru inchis la albastru deschis*/
+    box-shadow: 0 4px 14px rgba(26, 86, 219, 0.3);
+}
+
+/*Titlul alb din bara de sus*/
+.bara-sus h1 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 12px 0 0;
+    font-size: 22px;
+    font-weight: 600;
+    color: white;
+}
+
+/*Iconita rotunda din fata titlului (un creion), adaugata din CSS cu ::before*/
+.bara-sus h1::before {
+    content: "✎";
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ffffff, #dbe7ff);
+    color: #1a56db;
+    font-size: 20px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+/*Asezarea butoanelor unul langa celalalt*/
+.grup-butoane {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/*Al doilea grup din bara de sus are o linie verticala de separare in stanga*/
+.bara-sus .grup-butoane + .grup-butoane {
+    padding-left: 20px;
+    border-left: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+/*Butoanele si lista de format din bara de sus: albe, rotunjite complet (forma de pastila), cu text albastru*/
+.buton-actiune, #formatExport {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 16px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a56db;
+    background-color: white;
+    border: none;
+    border-radius: 999px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+}
+
+/*Schimbare stil buton atunci cand cursorul este deasupra*/
+.buton-actiune:hover {
+    background-color: #e8f0fe;
+}
+
+/*Butoanele dezactivate: albastru deschis, transparente si cursor normal*/
+.buton-actiune:disabled {
+    color: white;
+    background-color: rgba(255, 255, 255, 0.2);
+    box-shadow: none;
+    cursor: default;
+}
+
+/*Iconitele butoanelor din bara de sus, adaugate din CSS cu ::before*/
+#butonSterge::before {
+    content: "✕";
+}
+
+#butonAnuleaza::before {
+    content: "↶";
+    font-size: 16px;
+}
+
+#butonDesenNou::before {
+    content: "+";
+    font-size: 18px;
+}
+
+#butonExport::before {
+    content: "↓";
+}
+
+#butonSalvareSvg::before {
+    content: "▣";
+}
+
+#butonAjutor::before {
+    content: "?";
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    border: 2px solid #1a56db;
+    border-radius: 50%;
+    font-size: 11px;
+}
+
+/*Butonul de ajutor este impins in capatul din dreapta al barei*/
+.buton-ajutor {
+    margin-left: auto;
+}
+
+
+
+/*PANOUL CU INDICATII*/
+
+/*Panoul de ajutor: card alb cu umbra si o linie albastra in stanga*/
+.panou-indicatii {
+    margin: 20px 24px 0;
+    padding: 14px 22px;
+    background-color: white;
+    border-left: 4px solid #1a56db;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #ffffff 70%, #eef4ff 100%);
+    box-shadow: 0 4px 16px rgba(26, 86, 219, 0.08);
+    font-size: 14px;
+}
+
+.panou-indicatii h2 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    color: #1a56db;
+}
+
+.panou-indicatii ul {
+    margin: 0;
+    padding-left: 20px;
+    line-height: 1.7;
+}
+
+
+
+/*CONTINUTUL: BARA LATERALA SI SUPRAFATA DE DESEN*/
+
+/*Bara laterala in stanga, suprafata de desen in dreapta*/
+.continut {
+    display: flex;
+    align-items: flex-start;
+    gap: 28px;
+    padding: 20px 24px;
+}
+
+/*Bara laterala: card alb cu colturi rotunjite si umbra, cu instrumentele si proprietatile una sub alta*/
+.bara-laterala {
+    width: 210px;
+    flex-shrink: 0; /*bara nu se micsoreaza cand fereastra e mai ingusta*/
+    padding: 16px;
+    background: linear-gradient(160deg, #ffffff 60%, #e8f0ff 100%); /*cardul devine usor albastru spre coltul de jos*/
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(26, 86, 219, 0.15);
+}
+
+/*Titlurile sectiunilor din bara laterala: mici, cu majuscule, albastre, cu iconita in fata*/
+.bara-laterala h2 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 12px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: #1a56db;
+}
+
+/*Iconita din fata titlului Instrumente*/
+.bara-laterala h2::before {
+    content: "✎";
+    font-size: 15px;
+}
+
+/*Titlul sectiunii Proprietati: alta iconita, spatiu deasupra si o linie de separare*/
+.bara-laterala h2.separator {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid #e3eaf7;
+}
+
+.bara-laterala h2.separator::before {
+    content: "☰";
+}
+
+/*Butoanele de instrumente asezate unul sub altul*/
+.lista-instrumente {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/*Butoanele de instrumente: ocupa toata latimea barei, cu iconita in stanga si fundal deschis*/
+.buton-instrument {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 12px;
+    font-family: inherit;
+    font-size: 14px;
+    color: #1f2a44;
+    background-color: #f7f9fd;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/*Locul iconitei: latime fixa, ca textele butoanelor sa fie aliniate*/
+.buton-instrument::before {
+    width: 18px;
+    font-size: 16px;
+    text-align: center;
+    color: #5b6b8c;
+}
+
+/*Iconita fiecarui instrument, aleasa dupa atributul data-instrument*/
+.buton-instrument[data-instrument="selectie"]::before {
+    content: "↖";
+}
+
+.buton-instrument[data-instrument="linie"]::before {
+    content: "╱";
+}
+
+.buton-instrument[data-instrument="elipsa"]::before {
+    content: "○";
+}
+
+.buton-instrument[data-instrument="dreptunghi"]::before {
+    content: "▭";
+}
+
+.buton-instrument[data-instrument="cale"]::before {
+    content: "∿";
+}
+
+/*Schimbare stil buton atunci cand cursorul este deasupra*/
+.buton-instrument:hover {
+    background-color: #e8f0fe;
+}
+
+/*Diferentierea butonului selectat: chenar albastru, fundal albastru deschis, text ingrosat*/
+.buton-instrument.activ {
+    background: linear-gradient(90deg, #dbe7ff, #eef4ff);
+    border-color: #1a56db;
+    color: #1a56db;
+    font-weight: 600;
+}
+
+.buton-instrument.activ::before {
+    color: #1a56db;
+}
+
+/*O proprietate: eticheta deasupra, controlul dedesubt*/
+.proprietate {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+    font-size: 14px;
+}
+
+/*Etichetele proprietatilor: albastre si ingrosate*/
+.proprietate label {
+    font-weight: 600;
+    color: #1a56db;
+}
+
+/*Controalele asezate pe acelasi rand (slider si valoare, casuta si culoare)*/
+.rand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/*Slider-ul ocupa tot spatiul ramas pe rand*/
+#grosimeLinie {
+    flex-grow: 1;
+}
+
+/*Slider-ul si casuta folosesc culoarea albastra a paginii*/
+#grosimeLinie, #areUmplere {
+    accent-color: #1a56db;
+}
+
+/*Dimensiunea campurilor de culoare*/
+#culoareLinie, #culoareUmplere {
+    width: 48px;
+    height: 30px;
+    padding: 2px;
+    background-color: white;
+    border: 1px solid #d5deef;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/*Latime fixa pentru textul cu grosimea, ca slider-ul sa nu se miste cand se schimba numarul*/
+#valoareGrosime {
+    width: 40px;
+    text-align: right;
+    font-weight: 600;
+    color: #1a56db;
+}
+
+/*Zona suprafetei de desen*/
+.zona-desen {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+}
+
+/*Suprafata de desen : fundal alb, chenar dublu (alb si albastru deschis), umbra si cursor de desen*/
+#editor {
+    background-color: white;
+    border: 1px solid #d5deef;
+    border-radius: 14px;
+    box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.85), 0 10px 32px rgba(26, 86, 219, 0.2);
+    cursor: crosshair;
+}
+
+
+
+/*FORMELE DIN DESEN*/
+
+/*Forma selectata primeste un contur punctat*/
+.selectat {
+    stroke-dasharray: 8 4;
+}
+
+/*Dreptunghiurile si elipsele pot fi selectate cu click si in interior, chiar daca nu au umplere*/
+#desen rect, #desen ellipse {
+    pointer-events: all;
+}
+
+/*In modul selectie cursorul este normal pe suprafata si cursor de mutare pe forme*/
+#editor.mod-selectie {
+    cursor: default;
+}
+
+#editor.mod-selectie #desen > * {
+    cursor: move;
+}
+
+/*Punctele de editare ale caii selectate: cercuri albe cu contur albastru*/
+.punct-control {
+    fill: white;
+    stroke: #1a56db;
+    stroke-width: 2;
+    cursor: pointer;
+}

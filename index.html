@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editor SVG</title>
+
+    <!--Legarea cu fisierul CSS cu stilurile paginii-->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!--Bara de sus: titlul, actiunile asupra desenului, exporturile si butonul de ajutor-->
+    <header class="bara-sus">
+        <h1>Editor SVG</h1>
+
+        <!--Actiuni asupra desenului: stergere, anulare, desen nou-->
+        <div class="grup-butoane">
+            <!--Sterge forma selectata; este dezactivat cat timp nu e nicio forma selectata-->
+            <button type="button" id="butonSterge" class="buton-actiune" disabled>Șterge</button>
+            <!--Anuleaza ultima operatie; este dezactivat cand nu exista operatii de anulat-->
+            <button type="button" id="butonAnuleaza" class="buton-actiune" disabled>Anulează</button>
+            <button type="button" id="butonDesenNou" class="buton-actiune">Desen nou</button>
+        </div>
+
+        <!--Salvarea desenului: export ca imagine (PNG sau JPEG) si salvare ca fisier SVG-->
+        <div class="grup-butoane">
+            <select id="formatExport">
+                <option value="png">PNG</option>
+                <option value="jpeg">JPEG</option>
+            </select>
+            <button type="button" id="butonExport" class="buton-actiune">Exportă imagine</button>
+            <button type="button" id="butonSalvareSvg" class="buton-actiune">Salvează SVG</button>
+        </div>
+
+        <!--Afiseaza sau ascunde panoul cu indicatii-->
+        <button type="button" id="butonAjutor" class="buton-actiune buton-ajutor">Ajutor</button>
+    </header>
+
+    <!--Panoul cu indicatii; este ascuns la pornire (clasa "ascuns") si apare la apasarea butonului Ajutor-->
+    <section id="panouIndicatii" class="panou-indicatii ascuns">
+        <h2>Cum se folosește editorul</h2>
+        <ul>
+            <li><b>Linie, Elipsă, Dreptunghi:</b> apasă pe suprafața de desen și trage.</li>
+            <li><b>Cale:</b> click pentru fiecare punct, dublu-click sau Enter pentru a termina.</li>
+            <li><b>Selecție:</b> click pe o formă pentru a o selecta, apoi trage-o pentru a o muta. La o cale selectată, trage punctele albastre.</li>
+            <li><b>Proprietăți:</b> culoarea, grosimea și umplerea se aplică formelor noi și formei selectate.</li>
+            <li><b>Taste:</b> Delete șterge forma selectată, Ctrl+Z anulează ultima operație.</li>
+        </ul>
+    </section>
+
+    <!--Continutul paginii: bara laterala in stanga si suprafata de desen in dreapta-->
+    <div class="continut">
+        <!--Bara laterala: instrumentele si proprietatile formelor, asezate unele sub altele-->
+        <aside class="bara-laterala">
+            <h2>Instrumente</h2>
+            <div class="lista-instrumente">
+                <!--Atributul "data-instrument" spune ce instrument este ales; iar clasa "activ" evidentiaza butonul selectat-->
+                <button type="button" class="buton-instrument" data-instrument="selectie">Selecție</button>
+                <button type="button" class="buton-instrument activ" data-instrument="linie">Linie</button>
+                <button type="button" class="buton-instrument" data-instrument="elipsa">Elipsă</button>
+                <button type="button" class="buton-instrument" data-instrument="dreptunghi">Dreptunghi</button>
+                <button type="button" class="buton-instrument" data-instrument="cale">Cale</button>
+            </div>
+
+            <h2 class="separator">Proprietăți</h2>
+            <!--Fiecare proprietate are eticheta deasupra si controlul dedesubt-->
+            <div class="proprietate">
+                <label for="culoareLinie">Culoare linie</label>
+                <input type="color" id="culoareLinie" value="#000000">
+            </div>
+
+            <div class="proprietate">
+                <label for="grosimeLinie">Grosime linie</label>
+                <div class="rand">
+                    <input type="range" id="grosimeLinie" min="1" max="20" value="2">
+                    <!--Afiseaza valoarea aleasa pentru grosime-->
+                    <span id="valoareGrosime">2 px</span>
+                </div>
+            </div>
+
+            <!--Umplerea formelor: casuta spune daca forma are fundal, iar campul de culoare ce culoare are-->
+            <div class="proprietate">
+                <label for="culoareUmplere">Umplere</label>
+                <div class="rand">
+                    <input type="checkbox" id="areUmplere">
+                    <input type="color" id="culoareUmplere" value="#ffffff">
+                </div>
+            </div>
+        </aside>
+
+        <!--Suprafata de desen: formele sunt adaugate in grupul "desen", iar punctele de editare ale cailor in grupul "puncteControl"-->
+        <main class="zona-desen">
+            <svg id="editor" width="900" height="550">
+                <g id="desen"></g>
+                <g id="puncteControl"></g>
+            </svg>
+        </main>
+    </div>
+
+    <!--Legarea cu fisierul JavaScript; este pus la final pentru ca butoanele si svg-ul sa existe deja la rularea acestuia-->
+    <script src="javaScript.js"></script>
+</body>
+
+</html> 
